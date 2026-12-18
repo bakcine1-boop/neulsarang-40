@@ -1,0 +1,156 @@
+/* 늘사랑교회 창립 40주년 헌정 페이지 (시안) · 공통 틀 위 교회별 고유 디자인 (2026-12-18)
+   모티프 1 · 땅의 높이: 자택 지하 → 반지하 → 가건물 → 노은 (층 표시, 단면도)
+   모티프 2 · 기도의 계수: 526일 릴레이 기도를 점 526개로, 숫자 타이포
+   모티프 3 · 침례의 물결: 동심원 장식, 2001. 1. 7. 눈 장면
+   색: CI의 초록(잎)과 주황(빛)을 절제해 포인트로만 */
+:root{
+  --hanji:#F3F4EE; --hanji-2:#E8EBE3; --hanji-3:#D9DED4;
+  --ink:#142019; --ink-2:#34403A; --muted:#5E6A62; --faint:#8E978F;
+  --night:#0D1611; --night-2:#14201A; --on-night:#ECF0EA; --on-night-2:#A3AEA6;
+  --brass:#2E7D4F; --brass-2:#9FD1A9; --seal:#2E7D4F; --ember:#E0782F;
+  --line:rgba(20,32,25,.14); --line-n:rgba(236,240,234,.16);
+}
+.nav.solid{background:rgba(243,244,238,.92)}
+.nav.dark{background:rgba(13,22,17,.84)}
+.brand .leaf{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:60% 4px 60% 4px;font-family:var(--serif);font-size:14px;font-weight:600;line-height:1}
+.brand .leaf{background:var(--brass);color:#fff}
+.brand .wordmark{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.04em;white-space:nowrap}
+.brand .wordmark em{font-style:normal;font-weight:400;opacity:.7;margin-left:8px;font-size:.82em}
+.nw{white-space:nowrap}
+
+/* HERO · 층 표시기 */
+.hero .bg img{filter:saturate(.55) contrast(1.05) brightness(.62)}
+.hero::after{background:linear-gradient(180deg,rgba(13,22,17,.5) 0%,rgba(13,22,17,0) 26%,rgba(13,22,17,.12) 55%,rgba(13,22,17,.9) 100%),linear-gradient(90deg,rgba(13,22,17,.7) 0%,rgba(13,22,17,.22) 50%,rgba(13,22,17,0) 72%)}
+.hero .kicker{color:#BFE3C6}
+.hero h1{font-weight:400}
+.levels{position:absolute;right:calc(var(--gut) + 6px);top:128px;z-index:1;list-style:none;display:flex;flex-direction:column;gap:0;border-left:1px solid rgba(236,240,234,.3);padding:6px 0}
+.levels li{display:flex;align-items:baseline;gap:14px;padding:9px 0 9px 18px;position:relative;color:rgba(236,240,234,.55)}
+.levels li::before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;border-radius:50%;background:rgba(236,240,234,.45);transform:translateY(-50%)}
+.levels b{font-family:var(--serif);font-weight:400;font-size:20px;min-width:52px;letter-spacing:.02em}
+.levels span{font-size:12px;letter-spacing:.14em}
+.levels li.now{color:#fff}
+.levels li.now::before{background:var(--ember);box-shadow:0 0 0 5px rgba(224,120,47,.22)}
+.levels li.now b{color:#BFE3C6}
+.levels li:nth-child(n+3){border-top:1px dashed rgba(236,240,234,.18)}
+.levels li:nth-child(3)::after{content:"지면";position:absolute;left:-46px;top:-9px;font-size:10.5px;letter-spacing:.2em;color:rgba(236,240,234,.5)}
+
+/* 섹션 장식 · 침례의 물결 */
+.ripple{position:absolute;right:var(--gut);top:clamp(70px,9vw,120px);width:120px;height:120px;border-radius:50%;pointer-events:none;opacity:.5;
+  background:repeating-radial-gradient(circle at center,transparent 0 11px,var(--brass) 11px 12px);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.dark .ripple{background:repeating-radial-gradient(circle at center,transparent 0 11px,var(--brass-2) 11px 12px);opacity:.35}
+.sec{position:relative}
+.story-intro{position:relative}
+
+/* 2001 눈 장면 */
+.scene.snow{background:linear-gradient(180deg,#DCE3E6 0%,#EEF2F2 55%,#F7F9F8 100%);color:var(--ink)}
+.scene.snow::after{display:none}
+.scene.snow .flakes{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 0 1px rgba(90,110,120,.35))}
+.scene.snow .chap{color:#3E6C55}
+.scene.snow .yr small{color:var(--muted)}
+.scene.snow p{color:var(--ink-2)}
+.scene.snow .facts{color:var(--muted)}
+.scene.snow .facts b{color:#3E6C55}
+.scene.snow .q{border-left-color:var(--ember)}
+.scene.snow .q span{color:var(--muted)}
+.scene.snow p.snowdate{max-width:none;position:absolute;right:var(--gut);top:110px;font-family:var(--serif);font-size:clamp(56px,9vw,150px);line-height:1;letter-spacing:-.04em;color:rgba(20,32,25,.075);white-space:nowrap;pointer-events:none;z-index:-1}
+.scene.snow .in{position:relative}
+
+/* 단면도 */
+.section-cut svg{background:#EEF0EA}
+.stops li.on{background:rgba(46,125,79,.09)}
+.stops li b{color:var(--brass)}
+
+/* 기도의 기록 */
+.prayer{background:var(--night)}
+.days{display:grid;grid-template-columns:repeat(44,1fr);gap:4px;margin-top:54px;max-width:860px}
+.days i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(236,240,234,.12);transition:background .5s,transform .5s;transition-delay:calc(var(--i) * 4ms)}
+.days.lit i{background:var(--brass-2)}
+.days.lit i:nth-child(526){background:var(--ember)}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid rgba(236,240,234,.4)}
+.ps{padding:28px 22px 6px 0;border-right:1px solid var(--line-n)}
+.ps:last-child{border-right:0}
+.ps .n{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.4vw,80px);line-height:1;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.ps .t{margin-top:12px;font-weight:600;color:var(--brass-2)}
+.ps .d{font-size:13.5px;color:var(--on-night-2);margin-top:6px;line-height:1.6;max-width:22em}
+
+/* 열방 · 파송 순번 */
+.nations{background:var(--hanji-2)}
+.send{list-style:none;display:grid;grid-template-columns:repeat(24,1fr);gap:6px;margin-top:54px}
+.send li{aspect-ratio:3/4;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(11px,1.15vw,17px);border:1px solid var(--line);background:#F8F9F5;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.send li:nth-child(odd){transform:translateY(8px)}
+.send li.last{background:var(--brass);color:#fff;border-color:var(--brass)}
+.send-cap{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:var(--muted)}
+.send-cap span:nth-child(odd){font-family:var(--serif);color:var(--ink);font-size:15px}
+.send-cap i{flex:1;height:1px;background:var(--line)}
+
+/* 이웃 */
+.museum{margin-top:64px;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.museum figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.museum figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
+.museum h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.4vw,32px);line-height:1.4}
+.museum p{margin-top:14px;color:var(--ink-2);font-size:15.5px}
+.caution{margin-top:26px;border-left:2px solid var(--brass);padding:4px 0 4px 16px;font-size:13.5px;color:var(--muted)}
+.stat .n sup{color:var(--brass)}
+.stats{border-top-color:var(--ink)}
+
+/* 사람들 */
+.card{background:#F9FAF6}
+.card .ph .ph-empty.mark{flex-direction:column;gap:6px;font-size:15px;color:var(--muted);letter-spacing:.1em;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 22px,rgba(46,125,79,.08) 22px 23px)}
+.card .ph .ph-empty.mark b{font-size:60px;font-weight:300;color:var(--ink);letter-spacing:-.03em}
+.card.wide .ph img{object-position:50% 28%}
+
+/* 2026 */
+.y120{background:var(--hanji)}
+.ev .ph.water{position:relative;display:grid;place-items:center;background:#E3EDE8;overflow:hidden}
+.ev .ph.water span{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;border:1px solid rgba(46,125,79,.5);border-radius:50%;transform:translate(-50%,-50%);animation:rip 4.5s var(--ease) infinite}
+.ev .ph.water span:nth-child(2){animation-delay:1.5s}
+.ev .ph.water span:nth-child(3){animation-delay:3s}
+.ev .ph.water b{position:relative;font-weight:400;font-size:38px;color:var(--brass);letter-spacing:.2em}
+@keyframes rip{0%{width:10%;opacity:1}100%{width:120%;opacity:0}}
+
+/* 영상 */
+.chlink{display:block;border:1px solid var(--line-n);padding:28px 30px;transition:background .3s}
+.chlink:hover{background:rgba(236,240,234,.05)}
+.chlink b{display:block;font-family:var(--serif);font-weight:500;font-size:21px}
+.chlink span{display:block;margin-top:8px;font-size:14px;color:var(--on-night-2)}
+.chlink em{display:inline-block;margin-top:16px;font-style:normal;font-size:13px;color:var(--brass-2);border-bottom:1px solid currentColor}
+#media .next-slot{border:1px dashed rgba(236,240,234,.25);padding:26px 30px}
+#media .next-slot .vl{font-size:13px;letter-spacing:.06em;color:var(--brass-2)}
+#media .next-slot h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:6px 0 10px}
+#media .next-slot .vx{font-size:14.5px;color:var(--on-night-2);line-height:1.7}
+
+/* 카운트다운 */
+.count .dd{color:var(--ink)}
+.count .dd small{color:var(--brass)}
+
+/* 에필로그 */
+.epi{background:var(--night)}
+.epi .photo img{filter:saturate(.3) brightness(.4) contrast(1.05)}
+.epi::after{background:linear-gradient(180deg,rgba(13,22,17,.6) 0%,rgba(13,22,17,.1) 30%,rgba(13,22,17,.2) 50%,rgba(13,22,17,.94) 100%),linear-gradient(90deg,rgba(13,22,17,.6),rgba(13,22,17,0) 60%)}
+.epi .epi-num{max-width:none;margin-left:0;font-family:var(--serif);font-weight:300;font-size:clamp(120px,18vw,260px);line-height:.85;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(159,209,169,.7);margin-bottom:24px}
+.epi .sig{color:var(--brass-2);letter-spacing:.24em;font-size:12.5px}
+
+@media (max-width:1080px){.pstats{grid-template-columns:1fr 1fr}.ps:nth-child(2){border-right:0}.ps:nth-child(-n+2){border-bottom:1px solid var(--line-n);padding-bottom:26px}.days{grid-template-columns:repeat(34,1fr)}}
+@media (max-width:1023px){.levels{display:none}.ripple{display:none}}
+@media (max-height:700px){.levels{display:none}}
+@media (max-width:760px){
+  .scene.snow p.snowdate{top:84px;font-size:64px}
+  .scene .cap{position:absolute;left:var(--gut);right:var(--gut);bottom:16px;max-width:none;text-align:left;margin:0;padding:0;font-size:11px}
+  .scene .in{padding-bottom:72px}
+  .brand .wordmark{font-size:17px}.brand .leaf{width:26px;height:26px;font-size:12.5px}
+  .hero h1{font-size:clamp(34px,10vw,46px)}
+  .museum{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(26,1fr);gap:3px}
+  .pstats{grid-template-columns:1fr 1fr}.ps{padding-right:12px}
+  .send{grid-template-columns:repeat(8,1fr);row-gap:14px}
+  .send li{font-size:15px}
+  .scene.snow .in{padding-top:150px}
+  .epi .epi-num{max-width:none;margin-left:0;font-size:120px}
+}
+
+/* 성도 얼굴이 드러나지 않도록 전체 화면 장면은 흐리게 */
+#s2013 .bg img,#s2021 .bg img{filter:blur(3px) saturate(.7) brightness(.78)}
+.rail.light a{color:rgba(20,32,25,.5)}
+.rail.light a::before{background:rgba(20,32,25,.4)}
+.rail.light a.on{color:var(--ink)}
+.rail.light a.on::before{background:var(--ink)}
