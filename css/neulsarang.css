@@ -175,3 +175,22 @@
   .eq b{font-size:40px}
   .eq i{font-size:24px}
 }
+
+/* ALBUM · 서른 해의 사진첩 (3차 보강) */
+.album{background:var(--hanji-2)}
+.al-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.al-head .h2{margin-bottom:0}
+.al-lead{color:var(--ink-2);font-size:16px;line-height:1.85;max-width:520px}
+.al-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 16px}
+.al-i{margin:0;min-width:0}
+.album .al-i img{display:block;width:100%;height:auto!important;max-height:none;aspect-ratio:782/294!important;object-fit:cover;filter:saturate(.72) sepia(.12) contrast(1.02);background:var(--hanji-3);transition:filter .5s}
+.al-i:hover img{filter:none}
+.al-i figcaption{display:flex;gap:12px;align-items:baseline;padding-top:11px;border-top:1px solid var(--line);margin-top:10px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.al-i figcaption b{font-family:var(--serif);font-weight:500;font-size:15px;color:var(--brass);min-width:38px;letter-spacing:.02em}
+.al-i figcaption b.same{opacity:.35}
+.al-slot>div{aspect-ratio:782/294;border:1px dashed rgba(46,125,79,.45);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.al-slot>div b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ember)}
+.al-src{margin-top:34px;color:var(--muted)}
+@media (max-width:1100px){.al-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){.al-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.al-head{grid-template-columns:1fr;gap:18px}.al-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.al-i figcaption{flex-direction:column;gap:2px;font-size:13px}.al-i figcaption b{font-size:14px}.al-lead{font-size:15px}}
