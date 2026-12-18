@@ -91,17 +91,6 @@
     dd.firstChild.nodeValue = days > 0 ? days : (days === 0 ? 'D-Day' : '40');
     const lbl = $('#ddayLbl'); if (days <= 0 && lbl) lbl.textContent = '창립 40주년을 맞았습니다';
   }
-  /* 526 days of relay prayer: one dot per day */
-  const days = $('.days');
-  if (days) {
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 526; i++) { const d = document.createElement('i'); d.style.setProperty('--i', i); frag.appendChild(d); }
-    days.appendChild(frag);
-    const fill = () => days.classList.add('lit');
-    if (reduce || !('IntersectionObserver' in window)) fill();
-    else { const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fill(); dio.disconnect(); } }), { threshold: 0.25 }); dio.observe(days); }
-  }
-
   /* count up */
   const nums = $$('.ps .n[data-to]');
   const fmt = n => n.toLocaleString('ko-KR');
